@@ -9,7 +9,9 @@
   <meta name="description" content="Talk to random strangers online for free in real-time 1-on-1 anonymous text chat. Match by shared interests or chat randomly." />
   <meta name="robots" content="index, follow" />
   <link rel="stylesheet" href="style.css" />
-</head>
+</head><link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#1a1d27" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
 <body>
   <div class="app-container">
     <header class="header">
@@ -79,5 +81,9 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="client.js"></script>
-</body>
+</body><script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
 </html>
