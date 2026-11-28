@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhisperNet — Anonymous Chat With Strangers</title>
+  <!-- PASTE YOUR GOOGLE VERIFICATION TAG BELOW THIS LINE -->
+  
+  <meta name="description" content="Talk to random strangers online for free in real-time 1-on-1 anonymous text chat. Match by shared interests or chat randomly." />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <h1>WhisperNet</h1>
+      </div>
+      <div class="online-badge">
+        <span class="pulse"></span>
+        <span id="onlineCount">0</span> online
+      </div>
+    </header>
+
+    <main id="lobbyView" class="lobby">
+      <div class="lobby-card">
+        <h2>Talk to someone new</h2>
+        <p class="subtitle">
+          Anonymous 1-on-1 text chat with random people around the world. Be respectful and stay safe.
+        </p>
+
+        <div class="input-group">
+          <label for="interestsInput">Your interests (optional, comma-separated)</label>
+          <input
+            type="text"
+            id="interestsInput"
+            placeholder="e.g. music, gaming, coding, movies"
+            maxlength="120"
+          />
+          <small class="hint">We'll look for someone with shared tags first, then match randomly.</small>
+        </div>
+
+        <button id="startBtn" class="btn btn-primary btn-large">Start Chatting</button>
+
+        <p class="safety-note">
+          Never share personal info (phone number, address, passwords). You must be 18+ to use this site.
+        </p>
+      </div>
+    </main>
+
+    <main id="chatView" class="chat-view hidden">
+      <div id="statusBar" class="status-bar">Looking for a stranger...</div>
+
+      <div id="messages" class="messages"></div>
+
+      <div id="typingIndicator" class="typing-indicator hidden">
+        Stranger is typing<span>.</span><span>.</span><span>.</span>
+      </div>
+
+      <form id="chatForm" class="chat-controls">
+        <button type="button" id="nextBtn" class="btn btn-secondary" title="Shortcut: Esc">
+          Stop
+        </button>
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="Type a message..."
+          maxlength="1000"
+          autocomplete="off"
+          disabled
+        />
+        <button type="submit" id="sendBtn" class="btn btn-primary" disabled>
+          Send
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
